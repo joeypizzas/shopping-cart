@@ -40,3 +40,22 @@
 .header-button.active {
   background-color: var(--basil-accent);
 }
+
+@media (max-width: 900px) {
+  .header-container {
+    padding: 1.5rem 2rem;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-container {
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+  }
+
+  .header-buttons-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

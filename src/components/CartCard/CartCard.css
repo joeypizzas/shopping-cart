@@ -93,3 +93,30 @@
 .remove-button:active {
   color: var(--basil-accent);
 }
+
+@media (max-width: 900px) {
+  .cart-card-container {
+    gap: 2rem;
+  }
+
+  .item-quantity-total-and-remove {
+    gap: 1rem;
+  }
+
+  .total-and-remove {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-card-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .item-quantity-total-and-remove {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}

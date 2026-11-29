@@ -1,6 +1,7 @@
 /* Shop component style */
 
 .shop-container {
+  width: 900px;
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
@@ -16,4 +17,18 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .shop-container {
+    gap: 1.5rem;
+  }
+
+  .shop-header {
+    font-size: 1.5rem;
+  }
+
+  .shop-cards-container {
+    grid-template-columns: 1fr;
+  }
 }

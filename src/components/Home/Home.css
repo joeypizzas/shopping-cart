@@ -24,7 +24,9 @@
 }
 
 .pizza-image {
+  width: 100%;
   max-width: 500px;
+  height: auto;
   border-radius: 8px;
 }
 
@@ -45,4 +47,14 @@
 
 .pizza-button:active {
   transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+  .home-title {
+    font-size: 2rem;
+  }
+
+  .home-subtitle {
+    font-size: 1rem;
+  }
 }
