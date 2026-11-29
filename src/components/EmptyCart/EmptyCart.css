@@ -1,1 +1,50 @@
 /* EmptyCart component style */
+
+.empty-cart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 7rem;
+  background-color: var(--white-card-surface);
+  border: 1px solid var(--light-dough-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgb(41 37 34 / 8%);
+  text-align: center;
+}
+
+.empty-cart-title {
+  margin: 0;
+  color: var(--charcoal-primary-text);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.empty-cart-description {
+  margin: 0;
+  color: var(--warm-gray-secondary-text);
+}
+
+.empty-cart-shop-link {
+  padding: 0.5rem 1.25rem;
+  background-color: var(--tomato-primary-button);
+  color: var(--white-card-surface);
+  border: 1px solid var(--light-dough-border);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 100ms ease;
+}
+
+.empty-cart-shop-link:hover {
+  background-color: var(--deep-tomato-button-hover);
+}
+
+.empty-cart-shop-link:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+  .empty-cart-container {
+    padding: 3rem 1.5rem;
+  }
+}
