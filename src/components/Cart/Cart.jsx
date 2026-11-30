@@ -2,13 +2,22 @@
 
 import "./Cart.css";
 import { EmptyCart } from "../EmptyCart/EmptyCart.jsx";
+import { CartCard } from "../CartCard/CartCard.jsx";
 
-export function Cart() {
+export function Cart({ pizzas }) {
+  const cartItems = pizzas.filter((pizza) => pizza.cartQuantity > 0);
+
   return (
     <div className="cart-container">
       <div className="cart-header">Cart</div>
       <div className="cart-cards-container">
-        <EmptyCart />
+        {cartItems.length === 0 ? (
+          <EmptyCart />
+        ) : (
+          cartItems.map((pizza) => (
+            <CartCard key={pizza.id} pizza={pizza}></CartCard>
+          ))
+        )}
       </div>
     </div>
   );

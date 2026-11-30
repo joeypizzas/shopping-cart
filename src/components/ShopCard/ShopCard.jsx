@@ -2,17 +2,14 @@
 
 import "./ShopCard.css";
 
-export function ShopCard() {
+export function ShopCard({ pizza }) {
   return (
     <div className="card-container">
       <div className="img-placeholder"></div>
       <div className="card-content">
-        <div className="card-title">Classic Pepperoni</div>
-        <div className="card-description">
-          Tomato sauce, melted mozzarella, and crispy pepperoni on a golden
-          crust.
-        </div>
-        <div className="card-price">$11.99</div>
+        <div className="card-title">{pizza.name}</div>
+        <div className="card-description">{pizza.dsc}</div>
+        <div className="card-price">{pizza.price}</div>
         <div className="quantity-container">
           <button className="quantity-button">-</button>
           <div className="quantity-amount">1</div>
@@ -23,5 +20,3 @@ export function ShopCard() {
     </div>
   );
 }
-
-// next up, figure out empty state for cart card
