@@ -2,7 +2,7 @@
 
 import "./ShopCard.css";
 
-export function ShopCard({ pizza }) {
+export function ShopCard({ pizza, quantity }) {
   return (
     <div className="card-container">
       <div className="img-placeholder"></div>
@@ -12,7 +12,7 @@ export function ShopCard({ pizza }) {
         <div className="card-price">{pizza.price}</div>
         <div className="quantity-container">
           <button className="quantity-button">-</button>
-          <div className="quantity-amount">1</div>
+          <div className="quantity-amount">{quantity}</div>
           <button className="quantity-button">+</button>
         </div>
         <button className="add-cart-button">Add to cart</button>

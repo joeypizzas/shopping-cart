@@ -9,7 +9,7 @@ import { Footer } from "./components/Footer/Footer.jsx";
 function App() {
   const [pizzas, setPizzas] = useState([
     {
-      id: "sample-pizza",
+      id: "sample-pizza-pepperoni",
       img: "image-url-here",
       name: "Classic Pepperoni",
       dsc: "Tomato sauce, mozzarella, and pepperoni.",
@@ -17,7 +17,7 @@ function App() {
       cartQuantity: 2,
     },
     {
-      id: "sample-pizza",
+      id: "sample-pizza-tomato",
       img: "image-url-here",
       name: "Tomato pie",
       dsc: "Classic tomato sauce, and a light dusting of parmesan reggiano.",
@@ -26,9 +26,11 @@ function App() {
     },
   ]);
 
+  const hasCartItems = pizzas.some((pizza) => pizza.cartQuantity > 0);
+
   return (
     <div className="app">
-      <Header></Header>
+      <Header hasCartItems={hasCartItems}></Header>
       <Content pizzas={pizzas}></Content>
       <Footer></Footer>
     </div>

@@ -29,6 +29,10 @@
   text-decoration: none;
 }
 
+.cart-indicator {
+  margin-inline-start: 0.375rem;
+}
+
 .header-button:hover {
   background-color: var(--deep-tomato-button-hover);
 }

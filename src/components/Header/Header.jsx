@@ -3,7 +3,7 @@
 import "./Header.css";
 import { NavLink } from "react-router";
 
-export function Header() {
+export function Header({ hasCartItems }) {
   return (
     <div className="header-container">
       <div className="header-text">Pizza mart</div>
@@ -14,8 +14,23 @@ export function Header() {
         <NavLink to="/shop" className="header-button">
           Pizza
         </NavLink>
-        <NavLink to="/cart" className="header-button">
+        <NavLink
+          to="/cart"
+          className="header-button"
+          aria-label={hasCartItems ? "Cart has items" : undefined}
+        >
           Cart
+          {hasCartItems && (
+            <svg
+              className="cart-indicator"
+              width="8"
+              height="8"
+              viewBox="0 0 8 8"
+              aria-hidden="true"
+            >
+              <circle cx="4" cy="4" r="4" fill="currentColor" />
+            </svg>
+          )}
         </NavLink>
       </nav>
     </div>
