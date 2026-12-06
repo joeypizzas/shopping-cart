@@ -6,6 +6,7 @@ export function CartCard({
   pizza,
   increaseCartQuantity,
   decreaseCartQuantity,
+  removeFromCart,
 }) {
   return (
     <div className="cart-card-container">
@@ -33,7 +34,12 @@ export function CartCard({
           <div className="total">
             {"$" + (pizza.price * pizza.cartQuantity).toFixed(2)}
           </div>
-          <button className="remove-button">Remove</button>
+          <button
+            className="remove-button"
+            onClick={() => removeFromCart(pizza.id)}
+          >
+            Remove
+          </button>
         </div>
       </div>
     </div>

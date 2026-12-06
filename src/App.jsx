@@ -61,6 +61,17 @@ function App() {
     );
   }
 
+  function removeFromCart(pizzaId) {
+    setPizzas((previousPizzas) =>
+      previousPizzas.map((pizza) => {
+        if (pizza.id === pizzaId) {
+          return { ...pizza, cartQuantity: 0 };
+        }
+        return pizza;
+      }),
+    );
+  }
+
   return (
     <div className="app">
       <Header hasCartItems={hasCartItems}></Header>
@@ -69,6 +80,7 @@ function App() {
         addToCart={addToCart}
         increaseCartQuantity={increaseCartQuantity}
         decreaseCartQuantity={decreaseCartQuantity}
+        removeFromCart={removeFromCart}
       ></Content>
       <Footer></Footer>
     </div>

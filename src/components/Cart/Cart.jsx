@@ -4,7 +4,12 @@ import "./Cart.css";
 import { EmptyCart } from "../EmptyCart/EmptyCart.jsx";
 import { CartCard } from "../CartCard/CartCard.jsx";
 
-export function Cart({ pizzas, increaseCartQuantity, decreaseCartQuantity }) {
+export function Cart({
+  pizzas,
+  increaseCartQuantity,
+  decreaseCartQuantity,
+  removeFromCart,
+}) {
   const cartItems = pizzas.filter((pizza) => pizza.cartQuantity > 0);
 
   return (
@@ -20,6 +25,7 @@ export function Cart({ pizzas, increaseCartQuantity, decreaseCartQuantity }) {
               pizza={pizza}
               increaseCartQuantity={increaseCartQuantity}
               decreaseCartQuantity={decreaseCartQuantity}
+              removeFromCart={removeFromCart}
             ></CartCard>
           ))
         )}

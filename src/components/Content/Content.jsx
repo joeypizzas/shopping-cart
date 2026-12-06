@@ -11,6 +11,7 @@ export function Content({
   addToCart,
   increaseCartQuantity,
   decreaseCartQuantity,
+  removeFromCart,
 }) {
   return (
     <div className="content-container">
@@ -27,6 +28,7 @@ export function Content({
               pizzas={pizzas}
               increaseCartQuantity={increaseCartQuantity}
               decreaseCartQuantity={decreaseCartQuantity}
+              removeFromCart={removeFromCart}
             />
           }
         />
