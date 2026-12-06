@@ -39,10 +39,37 @@ function App() {
     );
   }
 
+  function increaseCartQuantity(pizzaId) {
+    setPizzas((previousPizzas) =>
+      previousPizzas.map((pizza) => {
+        if (pizza.id === pizzaId) {
+          return { ...pizza, cartQuantity: pizza.cartQuantity + 1 };
+        }
+        return pizza;
+      }),
+    );
+  }
+
+  function decreaseCartQuantity(pizzaId) {
+    setPizzas((previousPizzas) =>
+      previousPizzas.map((pizza) => {
+        if (pizza.id === pizzaId) {
+          return { ...pizza, cartQuantity: pizza.cartQuantity - 1 };
+        }
+        return pizza;
+      }),
+    );
+  }
+
   return (
     <div className="app">
       <Header hasCartItems={hasCartItems}></Header>
-      <Content pizzas={pizzas} addToCart={addToCart}></Content>
+      <Content
+        pizzas={pizzas}
+        addToCart={addToCart}
+        increaseCartQuantity={increaseCartQuantity}
+        decreaseCartQuantity={decreaseCartQuantity}
+      ></Content>
       <Footer></Footer>
     </div>
   );

@@ -2,7 +2,11 @@
 
 import "./CartCard.css";
 
-export function CartCard({ pizza }) {
+export function CartCard({
+  pizza,
+  increaseCartQuantity,
+  decreaseCartQuantity,
+}) {
   return (
     <div className="cart-card-container">
       <div className="item-name-and-price">
@@ -11,9 +15,19 @@ export function CartCard({ pizza }) {
       </div>
       <div className="item-quantity-total-and-remove">
         <div className="quantity-container">
-          <button className="quantity-button">-</button>
+          <button
+            className="quantity-button"
+            onClick={() => decreaseCartQuantity(pizza.id)}
+          >
+            -
+          </button>
           <div className="quantity">{pizza.cartQuantity}</div>
-          <button className="quantity-button">+</button>
+          <button
+            className="quantity-button"
+            onClick={() => increaseCartQuantity(pizza.id)}
+          >
+            +
+          </button>
         </div>
         <div className="total-and-remove">
           <div className="total">{pizza.price * pizza.cartQuantity}</div>

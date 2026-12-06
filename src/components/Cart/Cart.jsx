@@ -4,7 +4,7 @@ import "./Cart.css";
 import { EmptyCart } from "../EmptyCart/EmptyCart.jsx";
 import { CartCard } from "../CartCard/CartCard.jsx";
 
-export function Cart({ pizzas }) {
+export function Cart({ pizzas, increaseCartQuantity, decreaseCartQuantity }) {
   const cartItems = pizzas.filter((pizza) => pizza.cartQuantity > 0);
 
   return (
@@ -15,7 +15,12 @@ export function Cart({ pizzas }) {
           <EmptyCart />
         ) : (
           cartItems.map((pizza) => (
-            <CartCard key={pizza.id} pizza={pizza}></CartCard>
+            <CartCard
+              key={pizza.id}
+              pizza={pizza}
+              increaseCartQuantity={increaseCartQuantity}
+              decreaseCartQuantity={decreaseCartQuantity}
+            ></CartCard>
           ))
         )}
       </div>
