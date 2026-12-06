@@ -15,7 +15,13 @@ export function ShopCard({ pizza, addToCart }) {
   }
   return (
     <div className="card-container">
-      <div className="img-placeholder"></div>
+      <img
+        className="card-image"
+        src={pizza.img}
+        alt={pizza.name}
+        loading="lazy"
+        decoding="async"
+      />
       <div className="card-content">
         <div className="card-title">{pizza.name}</div>
         <div className="card-description">{pizza.dsc}</div>

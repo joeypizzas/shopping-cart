@@ -39,6 +39,7 @@
 
 .quantity-container {
   display: flex;
+  gap: 0.375rem;
   align-items: center;
   flex-shrink: 0;
 }
