@@ -30,7 +30,9 @@ export function CartCard({
           </button>
         </div>
         <div className="total-and-remove">
-          <div className="total">{pizza.price * pizza.cartQuantity}</div>
+          <div className="total">
+            {(pizza.price * pizza.cartQuantity).toFixed(2)}
+          </div>
           <button className="remove-button">Remove</button>
         </div>
       </div>
