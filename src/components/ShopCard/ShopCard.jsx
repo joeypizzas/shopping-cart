@@ -1,8 +1,18 @@
 // ShopCard component
 
 import "./ShopCard.css";
+import { useState } from "react";
 
-export function ShopCard({ pizza, quantity }) {
+export function ShopCard({ pizza }) {
+  const [quantity, setQuantity] = useState(1);
+
+  function increaseQuantity() {
+    setQuantity((currentQuantity) => currentQuantity + 1);
+  }
+
+  function decreaseQuantity() {
+    setQuantity((currentQuantity) => Math.max(1, currentQuantity - 1));
+  }
   return (
     <div className="card-container">
       <div className="img-placeholder"></div>
@@ -11,9 +21,13 @@ export function ShopCard({ pizza, quantity }) {
         <div className="card-description">{pizza.dsc}</div>
         <div className="card-price">{pizza.price}</div>
         <div className="quantity-container">
-          <button className="quantity-button">-</button>
+          <button className="quantity-button" onClick={decreaseQuantity}>
+            -
+          </button>
           <div className="quantity-amount">{quantity}</div>
-          <button className="quantity-button">+</button>
+          <button className="quantity-button" onClick={increaseQuantity}>
+            +
+          </button>
         </div>
         <button className="add-cart-button">Add to cart</button>
       </div>
