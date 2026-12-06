@@ -8,6 +8,7 @@ import { Cart } from "../Cart/Cart.jsx";
 
 export function Content({
   pizzas,
+  catalogStatus,
   addToCart,
   increaseCartQuantity,
   decreaseCartQuantity,
@@ -19,7 +20,13 @@ export function Content({
         <Route path="/" element={<Home />} />
         <Route
           path="/shop"
-          element={<Shop pizzas={pizzas} addToCart={addToCart} />}
+          element={
+            <Shop
+              pizzas={pizzas}
+              catalogStatus={catalogStatus}
+              addToCart={addToCart}
+            />
+          }
         />
         <Route
           path="/cart"

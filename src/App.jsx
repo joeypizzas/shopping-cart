@@ -1,30 +1,57 @@
 // App component
 
 import "./App.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Header } from "./components/Header/Header.jsx";
 import { Content } from "./components/Content/Content.jsx";
 import { Footer } from "./components/Footer/Footer.jsx";
+import { canLoadImage } from "./utils/canLoadImage.js";
+
+const PIZZAS_URL = "https://free-food-menus-api-two.vercel.app/pizzas";
 
 function App() {
-  const [pizzas, setPizzas] = useState([
-    {
-      id: "sample-pizza-pepperoni",
-      img: "image-url-here",
-      name: "Classic Pepperoni",
-      dsc: "Tomato sauce, mozzarella, and pepperoni.",
-      price: 11.99,
-      cartQuantity: 0,
-    },
-    {
-      id: "sample-pizza-tomato",
-      img: "image-url-here",
-      name: "Tomato pie",
-      dsc: "Classic tomato sauce, and a light dusting of parmesan reggiano.",
-      price: 10.99,
-      cartQuantity: 0,
-    },
-  ]);
+  const [pizzas, setPizzas] = useState([]);
+  const [catalogStatus, setCatalogStatus] = useState("loading");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadPizzas() {
+      try {
+        const response = await fetch(PIZZAS_URL, {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Pizza request failed: ${response.status}`);
+        }
+
+        const menu = await response.json();
+        const started = performance.now();
+        const imageResults = await Promise.all(
+          menu.map((pizza) => canLoadImage(pizza.img, controller.signal)),
+        );
+        if (controller.signal.aborted) return;
+
+        const availablePizzas = menu.filter((_, index) => imageResults[index]);
+        if (import.meta.env.DEV) {
+          console.info(
+            `Checked ${menu.length} pizza images in ${((performance.now() - started) / 1000).toFixed(2)}s; keeping ${availablePizzas.length}.`,
+          );
+        }
+        setPizzas(availablePizzas.map((pizza) => ({ ...pizza, cartQuantity: 0 })));
+        setCatalogStatus("success");
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          setCatalogStatus("error");
+        }
+      }
+    }
+
+    loadPizzas();
+
+    return () => controller.abort();
+  }, []);
 
   const hasCartItems = pizzas.some((pizza) => pizza.cartQuantity > 0);
 
@@ -77,6 +104,7 @@ function App() {
       <Header hasCartItems={hasCartItems}></Header>
       <Content
         pizzas={pizzas}
+        catalogStatus={catalogStatus}
         addToCart={addToCart}
         increaseCartQuantity={increaseCartQuantity}
         decreaseCartQuantity={decreaseCartQuantity}
