@@ -11,7 +11,7 @@ export function CartCard({
     <div className="cart-card-container">
       <div className="item-name-and-price">
         <div className="item-name">{pizza.name}</div>
-        <div className="item-price">{pizza.price} each</div>
+        <div className="item-price">{"$" + pizza.price} each</div>
       </div>
       <div className="item-quantity-total-and-remove">
         <div className="quantity-container">
@@ -31,7 +31,7 @@ export function CartCard({
         </div>
         <div className="total-and-remove">
           <div className="total">
-            {(pizza.price * pizza.cartQuantity).toFixed(2)}
+            {"$" + (pizza.price * pizza.cartQuantity).toFixed(2)}
           </div>
           <button className="remove-button">Remove</button>
         </div>

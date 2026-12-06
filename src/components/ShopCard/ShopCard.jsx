@@ -19,7 +19,7 @@ export function ShopCard({ pizza, addToCart }) {
       <div className="card-content">
         <div className="card-title">{pizza.name}</div>
         <div className="card-description">{pizza.dsc}</div>
-        <div className="card-price">{pizza.price}</div>
+        <div className="card-price">{"$" + pizza.price}</div>
         <div className="quantity-container">
           <button className="quantity-button" onClick={decreaseQuantity}>
             -
