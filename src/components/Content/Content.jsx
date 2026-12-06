@@ -6,12 +6,15 @@ import { Home } from "../Home/Home.jsx";
 import { Shop } from "../Shop/Shop.jsx";
 import { Cart } from "../Cart/Cart.jsx";
 
-export function Content({ pizzas }) {
+export function Content({ pizzas, addToCart }) {
   return (
     <div className="content-container">
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<Shop pizzas={pizzas} />} />
+        <Route
+          path="/shop"
+          element={<Shop pizzas={pizzas} addToCart={addToCart} />}
+        />
         <Route path="/cart" element={<Cart pizzas={pizzas} />} />
         <Route path="*" element={<h1>Page not found</h1>} />
       </Routes>

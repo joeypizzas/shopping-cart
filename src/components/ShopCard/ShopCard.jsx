@@ -3,7 +3,7 @@
 import "./ShopCard.css";
 import { useState } from "react";
 
-export function ShopCard({ pizza }) {
+export function ShopCard({ pizza, addToCart }) {
   const [quantity, setQuantity] = useState(1);
 
   function increaseQuantity() {
@@ -29,7 +29,15 @@ export function ShopCard({ pizza }) {
             +
           </button>
         </div>
-        <button className="add-cart-button">Add to cart</button>
+        <button
+          className="add-cart-button"
+          onClick={() => {
+            addToCart(pizza.id, quantity);
+            setQuantity(1);
+          }}
+        >
+          Add to cart
+        </button>
       </div>
     </div>
   );

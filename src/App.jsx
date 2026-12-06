@@ -14,7 +14,7 @@ function App() {
       name: "Classic Pepperoni",
       dsc: "Tomato sauce, mozzarella, and pepperoni.",
       price: 11.99,
-      cartQuantity: 2,
+      cartQuantity: 0,
     },
     {
       id: "sample-pizza-tomato",
@@ -22,16 +22,27 @@ function App() {
       name: "Tomato pie",
       dsc: "Classic tomato sauce, and a light dusting of parmesan reggiano.",
       price: 10.99,
-      cartQuantity: 3,
+      cartQuantity: 0,
     },
   ]);
 
   const hasCartItems = pizzas.some((pizza) => pizza.cartQuantity > 0);
 
+  function addToCart(pizzaId, quantityToAdd) {
+    setPizzas((previousPizzas) =>
+      previousPizzas.map((pizza) => {
+        if (pizza.id === pizzaId) {
+          return { ...pizza, cartQuantity: pizza.cartQuantity + quantityToAdd };
+        }
+        return pizza;
+      }),
+    );
+  }
+
   return (
     <div className="app">
       <Header hasCartItems={hasCartItems}></Header>
-      <Content pizzas={pizzas}></Content>
+      <Content pizzas={pizzas} addToCart={addToCart}></Content>
       <Footer></Footer>
     </div>
   );
