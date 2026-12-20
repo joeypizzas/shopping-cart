@@ -12,7 +12,8 @@ afterEach(() => {
   vi.resetAllMocks();
 });
 
-it("adds two pizzas to the cart and updates the header cart indicator", async () => {
+it("adds pizzas, adjusts their cart quantity, and empties the cart on removal", async () => {
+  // Arrange: provide a sample catalog and render the app on the shop page.
   const user = userEvent.setup();
   const pizza = {
     id: "margherita",
@@ -39,16 +40,37 @@ it("adds two pizzas to the cart and updates the header cart indicator", async ()
   const addToCartButton = await screen.findByRole("button", {
     name: "Add to cart",
   });
+  // Check the starting header state and select two pizzas before adding them.
   expect(screen.getByRole("link", { name: "Cart" })).toBeVisible();
-
   await user.click(screen.getByRole("button", { name: "+" }));
+
+  // Act: add the selected quantity to the cart.
   await user.click(addToCartButton);
 
+  // Assert: verify the header changes, then open the cart to check its contents.
   const cartLink = screen.getByRole("link", { name: "Cart has items" });
   expect(cartLink).toBeVisible();
   await user.click(cartLink);
 
-  expect(screen.getByRole("button", { name: "Remove" })).toBeVisible();
   expect(screen.getByText(pizza.name)).toBeVisible();
   expect(screen.getByText("2")).toBeVisible();
+
+  // Act and assert: increase the cart quantity and check the new line total.
+  await user.click(screen.getByRole("button", { name: "+" }));
+  expect(screen.getByText("3")).toBeVisible();
+  expect(screen.getByText("$36.00")).toBeVisible();
+
+  // Act and assert: decrease the cart quantity and check the new line total.
+  await user.click(screen.getByRole("button", { name: "-" }));
+  expect(screen.getByText("2")).toBeVisible();
+  expect(screen.getByText("$24.00")).toBeVisible();
+
+  // Act: remove the only cart item.
+  await user.click(screen.getByRole("button", { name: "Remove" }));
+
+  // Assert: the empty cart appears and the header returns to its empty state.
+  expect(
+    screen.getByRole("heading", { name: "Your cart is empty" }),
+  ).toBeVisible();
+  expect(screen.getByRole("link", { name: "Cart" })).toBeVisible();
 });

@@ -1,1 +1,0 @@
-// EmptyCart component test
