@@ -14,6 +14,7 @@ export function Header({ hasCartItems }) {
         <NavLink to="/shop" className="header-button">
           Pizza
         </NavLink>
+        {/* The label communicates the same cart status as the decorative dot. */}
         <NavLink
           to="/cart"
           className="header-button"

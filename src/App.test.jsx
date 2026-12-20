@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import App from "./App.jsx";
 import { canLoadImage } from "./utils/canLoadImage.js";
 
+// Control image availability here so the cart flow can run without external images.
 vi.mock("./utils/canLoadImage.js");
 
 afterEach(() => {
@@ -37,6 +38,7 @@ it("adds pizzas, adjusts their cart quantity, and empties the cart on removal", 
     </MemoryRouter>,
   );
 
+  // The mocked catalog still loads asynchronously through App's effect.
   const addToCartButton = await screen.findByRole("button", {
     name: "Add to cart",
   });

@@ -4,6 +4,7 @@ import { canLoadImage } from "./canLoadImage.js";
 let images;
 
 beforeEach(() => {
+  // Drive image events by hand and advance time without waiting for real images.
   vi.useFakeTimers();
   images = [];
   vi.stubGlobal("Image", class {

@@ -32,6 +32,7 @@
   color: var(--charcoal-primary-text);
 }
 
+/* Let descriptions absorb height differences so controls line up across cards. */
 .card-description {
   flex-grow: 1;
   color: var(--warm-gray-secondary-text);

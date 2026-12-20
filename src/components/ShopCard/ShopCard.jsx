@@ -4,6 +4,7 @@ import "./ShopCard.css";
 import { useState } from "react";
 
 export function ShopCard({ pizza, addToCart }) {
+  // This is the quantity for the next add. App tracks the quantity already in the cart.
   const [quantity, setQuantity] = useState(1);
 
   function increaseQuantity() {

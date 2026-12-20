@@ -41,6 +41,7 @@
   background-color: var(--basil-accent);
 }
 
+/* NavLink applies this class to the current page's link. */
 .header-button.active {
   background-color: var(--basil-accent);
 }

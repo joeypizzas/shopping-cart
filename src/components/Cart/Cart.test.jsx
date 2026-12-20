@@ -12,6 +12,7 @@ const margherita = {
 };
 
 it("shows the empty cart when no pizzas have been added", () => {
+  // The empty state's Browse pizzas link needs a router.
   // Arrange: render the cart with a catalog pizza whose cart quantity is zero.
   render(
     <MemoryRouter>

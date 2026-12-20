@@ -2,6 +2,7 @@
 
 import "./CartCard.css";
 
+// App owns cart quantities. The controls tell it which pizza to update.
 export function CartCard({
   pizza,
   increaseCartQuantity,

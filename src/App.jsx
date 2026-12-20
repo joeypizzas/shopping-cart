@@ -10,6 +10,7 @@ import { canLoadImage } from "./utils/canLoadImage.js";
 const PIZZAS_URL = "https://free-food-menus-api-two.vercel.app/pizzas";
 
 function App() {
+  // Keep the catalog and cart quantities together so both routes read the same data.
   const [pizzas, setPizzas] = useState([]);
   const [catalogStatus, setCatalogStatus] = useState("loading");
 
@@ -27,6 +28,7 @@ function App() {
         }
 
         const menu = await response.json();
+        // Check images in parallel and leave pizzas with unavailable photos out of the shop.
         const started = performance.now();
         const imageResults = await Promise.all(
           menu.map((pizza) => canLoadImage(pizza.img, controller.signal)),
@@ -50,6 +52,7 @@ function App() {
 
     loadPizzas();
 
+    // Cancel the request and any pending image checks when the effect is cleaned up.
     return () => controller.abort();
   }, []);
 
@@ -88,6 +91,7 @@ function App() {
     );
   }
 
+  // Zeroing the quantity removes the item from the cart while keeping it in the shop.
   function removeFromCart(pizzaId) {
     setPizzas((previousPizzas) =>
       previousPizzas.map((pizza) => {

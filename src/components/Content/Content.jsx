@@ -6,6 +6,7 @@ import { Home } from "../Home/Home.jsx";
 import { Shop } from "../Shop/Shop.jsx";
 import { Cart } from "../Cart/Cart.jsx";
 
+// Navigation swaps the page here while App keeps the header and footer mounted.
 export function Content({
   pizzas,
   catalogStatus,

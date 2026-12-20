@@ -9,6 +9,7 @@
   padding: 2rem;
 }
 
+/* Let routed pages shrink to fit inside the main flex container. */
 .content-container > * {
   min-width: 0;
   max-width: 100%;
